@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Feliz Cumpleaños Ale ❤️</title>
+    <!-- Fuentes de Google para la carta y los títulos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Montserrat:wght@700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #050208;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+        }
+
+        /* Pantalla de inicio para activar audio/interacción en móviles */
+        #start-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #1a081d 0%, #050208 100%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #start-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .pulse-btn {
+            background: linear-gradient(135deg, #ff4d8d, #ff1e6e);
+            border: none;
+            padding: 18px 36px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 77, 141, 0.6);
+            animation: pulseGlow 2s infinite;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(255, 77, 141, 0.6); }
+            50% { transform: scale(1.06); box-shadow: 0 0 40px rgba(255, 77, 141, 0.9); }
+        }
+
+        /* Escena 0: Video Intro (Michael Jackson) */
+        #video-intro-scene {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 90;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #video-intro-scene.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        #intro-video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .skip-intro-btn {
+            position: absolute;
+            bottom: 24px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            z-index: 95;
+        }
+
+        /* Canvas principal para Matrix, Partículas y Estrellas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Escena 2: Personaje animado de cumpleaños */
+        #cake-scene {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease, transform 1s ease;
+            transform: scale(0.85);
+        }
+
+        #cake-scene.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .cute-character {
+            width: 220px;
+            height: 220px;
+            animation: floatCharacter 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.4));
+        }
+
+        @keyframes floatCharacter {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+
+        .cake-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            text-align: center;
+            background: linear-gradient(to right, #ff7eb3, #ffdf6b, #ff7eb3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(255, 126, 179, 0.3);
+        }
+
+        /* Escena 3: Álbum / Libro Interactivo */
+        #book-scene {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+        }
+
+        #book-scene.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Cuadro blanco superior para el texto */
+        .letter-box {
+            width: 92%;
+            max-width: 520px;
+            min-height: 115px;
+            background: rgba(255, 255, 255, 0.96);
+            color: #2b192e;
+            border-radius: 18px;
+            padding: 16px 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 105, 180, 0.3);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-15px);
+            transition: all 0.6s ease;
+        }
+
+        .letter-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter-box::after {
+            content: '❤️';
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            font-size: 1.2rem;
+            background: white;
+            border-radius: 50%;
+            padding: 2px 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        #typewriter-text {
+            font-family: 'Caveat', cursive;
+            font-size: 1.45rem;
+            line-height: 1.35;
+            font-weight: 600;
+            color: #3a1c3d;
+        }
+
+        /* Contenedor 3D del Libro */
+        .book-wrapper {
+            perspective: 1600px;
+            width: 92%;
+            max-width: 520px;
+            height: 270px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Portada cerrada con manitos */
+        .closed-cover {
+            width: 210px;
+            height: 270px;
+            background: linear-gradient(145deg, #ffffff, #fff0f5);
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 25px rgba(255, 77, 141, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+            border: 3px solid #ffd1e1;
+        }
+
+        .closed-cover:hover {
+            transform: scale(1.04);
+        }
+
+        .closed-cover.hidden {
+            display: none;
+        }
+
+        .tap-hint {
+            position: absolute;
+            bottom: 14px;
+            font-size: 0.78rem;
+            color: #ff3377;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            animation: blinkHint 1.5s infinite;
+        }
+
+        @keyframes blinkHint {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* Libro Abierto (2 páginas lado a lado) */
+        .open-album {
+            width: 100%;
+            height: 100%;
+            display: none;
+            position: relative;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .open-album.visible {
+            display: flex;
+            animation: openPop 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes openPop {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .album-page {
+            width: 50%;
+            height: 100%;
+            background: #fff;
+            padding: 8px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.08), 0 12px 28px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .album-page.left {
+            border-radius: 14px 4px 4px 14px;
+            border-right: 1px solid #e0d0d8;
+        }
+
+        .album-page.right {
+            border-radius: 4px 14px 14px 4px;
+            border-left: 1px solid #e0d0d8;
+        }
+
+        /* Sombra del lomo central */
+        .album-spine {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 16px;
+            transform: translateX(-50%);
+            background: linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,0.18), rgba(0,0,0,0));
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .photo-frame {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            background: #fce4ec;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        /* Hoja animada que gira en 3D */
+        .flipping-leaf {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            transition: transform 0.75s cubic-bezier(0.645, 0.045, 0.355, 1);
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        .flipping-leaf.flipped {
+            transform: rotateY(-180deg);
+        }
+
+        .leaf-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            background: #fff;
+            padding: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .leaf-front {
+            border-radius: 4px 14px 14px 4px;
+        }
+
+        .leaf-back {
+            transform: rotateY(180deg);
+            border-radius: 14px 4px 4px 14px;
+        }
+
+        .page-indicator {
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.75);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Escena 4: Corazón de Fotos */
+        #heart-collage-scene {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        #heart-collage-scene.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #heart-container {
+            position: relative;
+            width: 340px;
+            height: 320px;
+            animation: heartbeatCollage 2.2s ease-in-out infinite;
+            animation-delay: 2.5s;
+        }
+
+        @keyframes heartbeatCollage {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.06); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.04); }
+            60% { transform: scale(1); }
+        }
+
+        .heart-photo-tile {
+            position: absolute;
+            width: 46px;
+            height: 46px;
+            border-radius: 8px;
+            border: 2px solid #fff;
+            box-shadow: 0 0 12px rgba(255, 77, 141, 0.85);
+            overflow: hidden;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+            transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: #2a0a1e;
+        }
+
+        .heart-photo-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .final-dedication {
+            margin-top: 24px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 1s ease 2.2s;
+            padding: 0 20px;
+        }
+
+        #heart-collage-scene.active .final-dedication {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .final-dedication h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            color: #ff85b3;
+            text-shadow: 0 0 15px rgba(255, 77, 141, 0.7);
+        }
+
+        .replay-btn {
+            margin-top: 14px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 133, 179, 0.5);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Corazones flotantes decorativos en el fondo */
+        .floating-mini-heart {
+            position: fixed;
+            bottom: 15px;
+            font-size: 1.1rem;
+            pointer-events: none;
+            z-index: 25;
+            animation: floatUpMini 4s linear forwards;
+        }
+
+        @keyframes floatUpMini {
+            0% { transform: translateY(0) scale(0.8); opacity: 0.9; }
+            100% { transform: translateY(-120px) scale(1.3); opacity: 0; }
+        }
+
+        @media (min-width: 600px) {
+            .book-wrapper { height: 340px; }
+            #typewriter-text { font-size: 1.65rem; }
+            #heart-container { width: 440px; height: 400px; }
+            .heart-photo-tile { width: 58px; height: 58px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pantalla inicial para comenzar la sorpresa -->
+    <div id="start-overlay">
+        <div style="font-size: 3.5rem; margin-bottom: 10px;">🎁✨</div>
+        <h1 style="font-size: 1.5rem; font-weight: 600; color: #ffb3d1;">Tengo algo muy especial para ti, Ale</h1>
+        <p style="font-size: 0.9rem; color: #b89eb0; margin-top: 6px;">Sube el volumen y toca el botón</p>
+        <button class="pulse-btn" id="start-btn">Abrir sorpresa ❤️</button>
+    </div>
+
+    <!-- Escena 0: Video de Intro (Subir como intro.mp4 a GitHub) -->
+    <div id="video-intro-scene">
+        <video id="intro-video" playsinline preload="auto">
+            <source src="intro.mp4" type="video/mp4">
+        </video>
+        <button class="skip-intro-btn" id="skip-intro-btn">Continuar regalo 👉</button>
+    </div>
+
+    <!-- Canvas de Matrix, Partículas y Estrellas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Escena 2: Personaje con Pastel -->
+    <div id="cake-scene">
+        <div class="cake-title">HAPPY BIRTHDAY</div>
+        <!-- SVG animado estilo kawaii con torta de cumpleaños -->
+        <svg class="cute-character" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Resplandor -->
+            <circle cx="120" cy="130" r="85" fill="url(#glow)" opacity="0.35"/>
+            <!-- Orejitas -->
+            <circle cx="78" cy="70" r="20" fill="#FFFFFF" stroke="#FFD1E1" stroke-width="3"/>
+            <circle cx="162" cy="70" r="20" fill="#FFFFFF" stroke="#FFD1E1" stroke-width="3"/>
+            <circle cx="78" cy="70" r="10" fill="#FFB3D1"/>
+            <circle cx="162" cy="70" r="10" fill="#FFB3D1"/>
+            <!-- Cabeza / Cuerpo -->
+            <rect x="62" y="65" width="116" height="105" rx="52" fill="#FFFFFF" stroke="#FFD1E1" stroke-width="3"/>
+            <!-- Mejillas -->
+            <ellipse cx="86" cy="118" rx="10" ry="6" fill="#FF85B3" opacity="0.6"/>
+            <ellipse cx="154" cy="118" rx="10" ry="6" fill="#FF85B3" opacity="0.6"/>
+            <!-- Ojitos felices -->
+            <path d="M88 106 Q95 98 102 106" stroke="#3A1C3D" stroke-width="4" stroke-linecap="round"/>
+            <path d="M138 106 Q145 98 152 106" stroke="#3A1C3D" stroke-width="4" stroke-linecap="round"/>
+            <!-- Boquita -->
+            <path d="M113 116 Q120 124 127 116" stroke="#3A1C3D" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Pastel de cumpleaños -->
+            <rect x="78" y="148" width="84" height="42" rx="10" fill="#FF7EB3"/>
+            <path d="M78 160 Q92 170 106 160 Q120 170 134 160 Q148 170 162 160 L162 154 Q162 148 152 148 L88 148 Q78 148 78 154 Z" fill="#FFF5F8"/>
+            <!-- Velitas -->
+            <rect x="98" y="130" width="6" height="18" rx="2" fill="#FFE066"/>
+            <rect x="117" y="126" width="6" height="22" rx="2" fill="#70D6FF"/>
+            <rect x="136" y="130" width="6" height="18" rx="2" fill="#FF70A6"/>
+            <!-- Llamitas -->
+            <path d="M101 118 Q105 125 101 129 Q97 125 101 118 Z" fill="#FF9F1C"/>
+            <path d="M120 114 Q124 121 120 125 Q116 121 120 114 Z" fill="#FF9F1C"/>
+            <path d="M139 118 Q143 125 139 129 Q135 125 139 118 Z" fill="#FF9F1C"/>
+            <!-- Manitos sosteniendo el pastel -->
+            <circle cx="76" cy="166" r="13" fill="#FFFFFF" stroke="#FFD1E1" stroke-width="3"/>
+            <circle cx="164" cy="166" r="13" fill="#FFFFFF" stroke="#FFD1E1" stroke-width="3"/>
+            <defs>
+                <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(120 130) rotate(90) scale(85)">
+                    <stop stop-color="#FF4D8D"/>
+                    <stop offset="1" stop-color="#FF4D8D" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <!-- Escena 3: Carta y Álbum de Fotos -->
+    <div id="book-scene">
+        <!-- Caja de texto con efecto máquina de escribir -->
+        <div class="letter-box" id="letter-box">
+            <p id="typewriter-text"></p>
+        </div>
+
+        <div class="book-wrapper">
+            <!-- Portada cerrada con manitos sosteniendo corazón (como en el video) -->
+            <div class="closed-cover" id="closed-cover">
+                <svg width="140" height="140" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Corazón rojo central -->
+                    <path d="M80 112C80 112 42 87 42 62C42 49 52 40 64 40C71 40 77 44 80 49C83 44 89 40 96 40C108 40 118 49 118 62C118 87 80 112 80 112Z" fill="#FF3B6B"/>
+                    <!-- Manita izquierda -->
+                    <path d="M22 135 C25 108, 36 94, 48 92 C54 91, 58 96, 56 104 L52 118 L63 114 C69 112, 73 117, 70 123 L56 142 Z" fill="#FFE0D2" stroke="#3A1C3D" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Manita derecha -->
+                    <path d="M138 135 C135 108, 124 94, 112 92 C106 91, 102 96, 104 104 L108 118 L97 114 C91 112, 87 117, 90 123 L104 142 Z" fill="#FFE0D2" stroke="#3A1C3D" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
+                <span class="tap-hint">Toca para abrir 💌</span>
+            </div>
+
+            <!-- Álbum abierto con 2 fotos por vista -->
+            <div class="open-album" id="open-album">
+                <div class="album-page left">
+                    <div class="photo-frame">
+                        <img id="img-left" src="" alt="Recuerdo izquierdo">
+                    </div>
+                </div>
+                <div class="album-spine"></div>
+                <div class="album-page right">
+                    <div class="photo-frame">
+                        <img id="img-right" src="" alt="Recuerdo derecho">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-indicator" id="page-indicator" style="opacity: 0;">
+            <span id="page-counter">Página 1 de 5</span> • <span>Toca la foto para continuar 👉</span>
+        </div>
+    </div>
+
+    <!-- Escena 4: Collage Final en Forma de Corazón -->
+    <div id="heart-collage-scene">
+        <div id="heart-container"></div>
+        <div class="final-dedication">
+            <h2>¡Feliz Cumpleaños, Ale! Te quiero muchísimo ❤️</h2>
+            <button class="replay-btn" id="replay-btn">Ver de nuevo ↺</button>
+        </div>
+    </div>
+
+    <!-- Canción de fondo: "Beautiful" - Bazzi ft. Camila Cabello (Subir como musica.mp3) -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        /* ==========================================================================
+           CONFIGURACIÓN PERSONALIZADA PARA ALE (FOTOS Y CARTA)
+           ========================================================================== */
+        
+        // Nombres de tus 10 fotos. Súbelas a GitHub con estos mismos nombres (foto1.jpg ... foto10.jpg)
+        // Si alguna foto aún no existe, el código mostrará un respaldo bonito automáticamente.
+        const PHOTOS = [
+            "foto1.jpg",
+            "foto2.jpg",
+            "foto3.jpg",
+            "foto4.jpg",
+            "foto5.jpg",
+            "foto6.jpg",
+            "foto7.jpg",
+            "foto8.jpg",
+            "foto9.jpg",
+            "foto10.jpg"
+        ];
+
+        // Tu carta dividida en 5 páginas (con signos de puntuación corregidos)
+        const STORY_PAGES = [
+            {
+                text: "Hola, Ale. Quise escribirte esta carta deseándote un muy feliz cumpleaños. También quiero decirte que estoy muy contento de haberte conocido y muy orgulloso de ti.",
+                leftPhoto: PHOTOS[0],
+                rightPhoto: PHOTOS[1]
+            },
+            {
+                text: "Eres una chica espectacular; me encantas tal como eres, amo todo de ti y eres muy especial para mí.",
+                leftPhoto: PHOTOS[2],
+                rightPhoto: PHOTOS[3]
+            },
+            {
+                text: "Yo solo deseo que se te cumplan todos tus sueños y metas, y que Dios siempre esté cuidándote y guardándote.",
+                leftPhoto: PHOTOS[4],
+                rightPhoto: PHOTOS[5]
+            },
+            {
+                text: "En serio me alegra mucho haberte conocido y haber coincidido contigo. Lo que más quiero es que podamos compartir muchos cumpleaños juntos, ahí a tu lado presencialmente.",
+                leftPhoto: PHOTOS[6],
+                rightPhoto: PHOTOS[7]
+            },
+            {
+                text: "Es lo que más deseo. ¡Feliz cumpleaños, Ale! Espero compartir muchísimas más fechas especiales contigo. Feliz día, niña, te quiero mucho. ❤️",
+                leftPhoto: PHOTOS[8],
+                rightPhoto: PHOTOS[9]
+            }
+        ];
+
+        // Secuencia inicial de palabras con partículas
+        const PARTICLE_SEQUENCE = ["3", "2", "1", "HAPPY", "BIRTHDAY", "TO", "ALE", "HEART"];
+
+        /* ==========================================================================
+           SISTEMA DE CANVAS: LLUVIA MATRIX ROSA + PARTÍCULAS + ESTRELLAS
+           ========================================================================== */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let mode = 'idle'; // 'matrix', 'stars'
+
+        // Variables Matrix
+        const matrixChars = "HAPPYBIRTHDAYALE0123456789♥★✦";
+        const fontSize = 15;
+        let columns = 0;
+        let drops = [];
+
+        // Variables Partículas de Texto
+        let particles = [];
+        const PARTICLE_COUNT = 1100;
+
+        // Variables Estrellas
+        let stars = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            columns = Math.floor(width / fontSize);
+            drops = Array(columns).fill(1).map(() => Math.random() * -50);
+            initStars();
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < 160; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 2 + 0.5,
+                    speed: Math.random() * 0.6 + 0.15,
+                    alpha: Math.random()
+                });
+            }
+        }
+
+        // Inicializar piscina de partículas
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    tx: width / 2,
+                    ty: height / 2,
+                    vx: 0,
+                    vy: 0,
+                    size: Math.random() * 2.2 + 1.2,
+                    active: false
+                });
+            }
+        }
+
+        // Obtener coordenadas de puntos para dibujar texto o corazón con partículas
+        function setParticleTarget(word) {
+            const offCanvas = document.createElement('canvas');
+            const offCtx = offCanvas.getContext('2d');
+            offCanvas.width = width;
+            offCanvas.height = height;
+
+            offCtx.fillStyle = '#fff';
+            offCtx.textAlign = 'center';
+            offCtx.textBaseline = 'middle';
+
+            if (word === "HEART") {
+                const scale = Math.min(width, height) * 0.013;
+                offCtx.save();
+                offCtx.translate(width / 2, height / 2 - 10);
+                offCtx.beginPath();
+                for (let t = 0; t <= Math.PI * 2; t += 0.02) {
+                    const x = 16 * Math.pow(Math.sin(t), 3) * scale;
+                    const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * scale;
+                    if (t === 0) offCtx.moveTo(x, y);
+                    else offCtx.lineTo(x, y);
+                }
+                offCtx.closePath();
+                offCtx.fill();
+                offCtx.restore();
+            } else {
+                const dynamicSize = word.length === 1 
+                    ? Math.min(width, height) * 0.35 
+                    : Math.min(width / (word.length * 0.65), height * 0.22);
+                offCtx.font = `900 ${Math.floor(dynamicSize)}px Montserrat, sans-serif`;
+                offCtx.fillText(word, width / 2, height / 2);
+            }
+
+            const imgData = offCtx.getImageData(0, 0, width, height).data;
+            const targets = [];
+            const step = width < 600 ? 4 : 5;
+
+            for (let y = 0; y < height; y += step) {
+                for (let x = 0; x < width; x += step) {
+                    const idx = (y * width + x) * 4;
+                    if (imgData[idx + 3] > 128) {
+                        targets.push({ x, y });
+                    }
+                }
+            }
+
+            // Mezclar objetivos
+            targets.sort(() => Math.random() - 0.5);
+
+            for (let i = 0; i < particles.length; i++) {
+                if (i < targets.length) {
+                    particles[i].tx = targets[i].x;
+                    particles[i].ty = targets[i].y;
+                    particles[i].active = true;
+                } else {
+                    particles[i].active = false;
+                }
+            }
+        }
+
+        function drawMatrixAndParticles() {
+            // Estela oscura para el efecto Matrix
+            ctx.fillStyle = 'rgba(5, 2, 8, 0.16)';
+            ctx.fillRect(0, 0, width, height);
+
+            // Lluvia Matrix en tonos rosados/fucsia
+            ctx.font = `${fontSize}px monospace`;
+            for (let i = 0; i < drops.length; i++) {
+                const char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+                const isBright = Math.random() > 0.85;
+                ctx.fillStyle = isBright ? '#ff99c8' : '#d62872';
+                ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i] += 0.85;
+            }
+
+            // Partículas formando números/letras
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                if (!p.active) continue;
+
+                p.x += (p.tx - p.x) * 0.14;
+                p.y += (p.ty - p.y) * 0.14;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = '#ff7eb3';
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = '#ff3385';
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        function drawStarfield() {
+            ctx.fillStyle = '#06030c';
+            ctx.fillRect(0, 0, width, height);
+
+            for (let s of stars) {
+                s.y -= s.speed;
+                if (s.y < 0) {
+                    s.y = height;
+                    s.x = Math.random() * width;
+                }
+                s.alpha += (Math.random() - 0.5) * 0.05;
+                s.alpha = Math.max(0.2, Math.min(1, s.alpha));
+
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 235, 245, ${s.alpha})`;
+                ctx.fill();
+            }
+        }
+
+        function animateLoop() {
+            if (mode === 'matrix') {
+                drawMatrixAndParticles();
+            } else if (mode === 'stars') {
+                drawStarfield();
+            }
+            requestAnimationFrame(animateLoop);
+        }
+
+        /* ==========================================================================
+           CONTROL DE LA SECUENCIA DE ESCENAS
+           ========================================================================== */
+        const startOverlay = document.getElementById('start-overlay');
+        const startBtn = document.getElementById('start-btn');
+        const videoIntroScene = document.getElementById('video-intro-scene');
+        const introVideo = document.getElementById('intro-video');
+        const skipIntroBtn = document.getElementById('skip-intro-btn');
+        const cakeScene = document.getElementById('cake-scene');
+        const bookScene = document.getElementById('book-scene');
+        const letterBox = document.getElementById('letter-box');
+        const typewriterText = document.getElementById('typewriter-text');
+        const closedCover = document.getElementById('closed-cover');
+        const openAlbum = document.getElementById('open-album');
+        const imgLeft = document.getElementById('img-left');
+        const imgRight = document.getElementById('img-right');
+        const pageIndicator = document.getElementById('page-indicator');
+        const pageCounter = document.getElementById('page-counter');
+        const heartScene = document.getElementById('heart-collage-scene');
+        const heartContainer = document.getElementById('heart-container');
+        const bgMusic = document.getElementById('bg-music');
+
+        let currentPage = 0;
+        let isFlipping = false;
+        let typingTimer = null;
+        let mainAnimationStarted = false;
+
+        // Respaldo elegante si la imagen aún no está cargada en la carpeta
+        function setPhotoWithFallback(imgElement, src, indexLabel) {
+            imgElement.onerror = function() {
+                this.onerror = null;
+                this.src = `https://placehold.co/400x500/ff85b3/ffffff?text=Foto+${indexLabel}+%E2%9D%A4%EF%B8%8F`;
+            };
+            imgElement.src = src;
+        }
+
+        function typeWriterEffect(text) {
+            clearInterval(typingTimer);
+            typewriterText.textContent = "";
+            let idx = 0;
+            typingTimer = setInterval(() => {
+                if (idx < text.length) {
+                    typewriterText.textContent += text.charAt(idx);
+                    idx++;
+                } else {
+                    clearInterval(typingTimer);
+                }
+            }, 32);
+        }
+
+        // Generar corazoncitos flotantes suaves
+        setInterval(() => {
+            if (mode === 'stars') {
+                const heart = document.createElement('div');
+                heart.className = 'floating-mini-heart';
+                heart.textContent = Math.random() > 0.5 ? '❤️' : '💖';
+                heart.style.left = (Math.random() * 85 + 5) + 'vw';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4000);
+            }
+        }, 1200);
+
+        // Paso 0: Reproducir el video de intro primero
+        function playIntroVideo() {
+            startOverlay.classList.add('hidden');
+            mainAnimationStarted = false;
+            
+            // Desbloqueamos el audio en móviles preparando la canción en silencio
+            bgMusic.load();
+
+            videoIntroScene.classList.add('active');
+            introVideo.currentTime = 0;
+
+            const playPromise = introVideo.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    // Si aún no has subido intro.mp4 o falla, pasa directo a la animación
+                    finishIntroAndStartMain();
+                });
+            }
+        }
+
+        // Cuando termina el video (o si falla/se salta), arranca la animación + canción Beautiful
+        function finishIntroAndStartMain() {
+            if (mainAnimationStarted) return;
+            mainAnimationStarted = true;
+
+            introVideo.pause();
+            videoIntroScene.classList.remove('active');
+
+            // Inicia "Beautiful" - Bazzi ft. Camila Cabello
+            bgMusic.currentTime = 0;
+            bgMusic.play().catch(() => {});
+
+            startMainAnimation();
+        }
+
+        introVideo.addEventListener('ended', finishIntroAndStartMain);
+        introVideo.addEventListener('error', finishIntroAndStartMain);
+        skipIntroBtn.addEventListener('click', finishIntroAndStartMain);
+
+        // Iniciar toda la experiencia principal (Matrix -> Pastel -> Carta -> Corazón)
+        async function startMainAnimation() {
+            resizeCanvas();
+            initParticles();
+            mode = 'matrix';
+            animateLoop();
+
+            // Paso 1: Secuencia de palabras con partículas (3, 2, 1, HAPPY, BIRTHDAY, TO, ALE, HEART)
+            for (let i = 0; i < PARTICLE_SEQUENCE.length; i++) {
+                setParticleTarget(PARTICLE_SEQUENCE[i]);
+                const waitTime = i < 3 ? 1100 : 1350;
+                await new Promise(r => setTimeout(r, waitTime));
+            }
+
+            // Paso 2: Transición al espacio estrellado y personaje con pastel
+            mode = 'stars';
+            cakeScene.classList.add('active');
+            await new Promise(r => setTimeout(r, 3400));
+            cakeScene.classList.remove('active');
+
+            // Paso 3: Aparece la tarjeta cerrada con manitos
+            await new Promise(r => setTimeout(r, 600));
+            bookScene.classList.add('active');
+        }
+
+        startBtn.addEventListener('click', playIntroVideo);
+
+        // Abrir el libro al tocar la portada cerrada
+        closedCover.addEventListener('click', () => {
+            closedCover.classList.add('hidden');
+            openAlbum.classList.add('visible');
+            letterBox.classList.add('visible');
+            pageIndicator.style.opacity = '1';
+            
+            currentPage = 0;
+            loadPage(currentPage);
+        });
+
+        function loadPage(index) {
+            const pageData = STORY_PAGES[index];
+            setPhotoWithFallback(imgLeft, pageData.leftPhoto, index * 2 + 1);
+            setPhotoWithFallback(imgRight, pageData.rightPhoto, index * 2 + 2);
+            pageCounter.textContent = `Página ${index + 1} de ${STORY_PAGES.length}`;
+            typeWriterEffect(pageData.text);
+        }
+
+        // Pasar página con animación 3D al tocar el álbum abierto
+        openAlbum.addEventListener('click', () => {
+            if (isFlipping) return;
+
+            if (currentPage < STORY_PAGES.length - 1) {
+                isFlipping = true;
+                const nextIndex = currentPage + 1;
+                const currentData = STORY_PAGES[currentPage];
+                const nextData = STORY_PAGES[nextIndex];
+
+                // Crear hoja temporal para la animación de giro 3D
+                const leaf = document.createElement('div');
+                leaf.className = 'flipping-leaf';
+                leaf.innerHTML = `
+                    <div class="leaf-face leaf-front">
+                        <div class="photo-frame"><img src="${imgRight.src}" alt=""></div>
+                    </div>
+                    <div class="leaf-face leaf-back">
+                        <div class="photo-frame"><img id="flip-back-img" src="" alt=""></div>
+                    </div>
+                `;
+                openAlbum.appendChild(leaf);
+                const backImg = leaf.querySelector('#flip-back-img');
+                setPhotoWithFallback(backImg, nextData.leftPhoto, nextIndex * 2 + 1);
+
+                // Actualizar la página derecha de fondo con la nueva foto derecha
+                setPhotoWithFallback(imgRight, nextData.rightPhoto, nextIndex * 2 + 2);
+
+                // Iniciar giro
+                requestAnimationFrame(() => {
+                    leaf.classList.add('flipped');
+                });
+
+                currentPage = nextIndex;
+                pageCounter.textContent = `Página ${currentPage + 1} de ${STORY_PAGES.length}`;
+                typeWriterEffect(nextData.text);
+
+                setTimeout(() => {
+                    setPhotoWithFallback(imgLeft, nextData.leftPhoto, nextIndex * 2 + 1);
+                    leaf.remove();
+                    isFlipping = false;
+                }, 760);
+
+            } else {
+                // Última página terminada -> Pasar al collage en forma de corazón
+                transitionToHeartCollage();
+            }
+        });
+
+        /* ==========================================================================
+           ESCENA 4: COLLAGE DE FOTOS EN FORMA DE CORAZÓN
+           ========================================================================== */
+        function transitionToHeartCollage() {
+            bookScene.classList.remove('active');
+            setTimeout(() => {
+                heartScene.classList.add('active');
+                buildHeartCollage();
+            }, 600);
+        }
+
+        function buildHeartCollage() {
+            heartContainer.innerHTML = '';
+            const containerW = heartContainer.offsetWidth;
+            const containerH = heartContainer.offsetHeight;
+            const centerX = containerW / 2;
+            const centerY = containerH / 2 - 10;
+            const scale = containerW < 400 ? 9.2 : 11.8;
+
+            // 24 puntos distribuidos alrededor de la curva matemática de un corazón
+            const totalTiles = 24;
+            for (let i = 0; i < totalTiles; i++) {
+                const t = (i / totalTiles) * Math.PI * 2;
+                const hx = 16 * Math.pow(Math.sin(t), 3) * scale;
+                const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * scale;
+
+                const tile = document.createElement('div');
+                tile.className = 'heart-photo-tile';
+                
+                const img = document.createElement('img');
+                const photoIndex = i % PHOTOS.length;
+                setPhotoWithFallback(img, PHOTOS[photoIndex], photoIndex + 1);
+                tile.appendChild(img);
+
+                heartContainer.appendChild(tile);
+
+                // Animación escalonada volando desde el centro hacia su posición en el corazón
+                setTimeout(() => {
+                    tile.style.opacity = '1';
+                    tile.style.left = `${centerX + hx}px`;
+                    tile.style.top = `${centerY + hy}px`;
+                    tile.style.transform = `translate(-50%, -50%) scale(1) rotate(${(Math.random() - 0.5) * 14}deg)`;
+                }, i * 85);
+            }
+
+            // Foto central destacada dentro del corazón
+            const centerTile = document.createElement('div');
+            centerTile.className = 'heart-photo-tile';
+            centerTile.style.width = containerW < 400 ? '64px' : '80px';
+            centerTile.style.height = containerW < 400 ? '64px' : '80px';
+            centerTile.style.zIndex = '5';
+            const centerImg = document.createElement('img');
+            setPhotoWithFallback(centerImg, PHOTOS[0], 1);
+            centerTile.appendChild(centerImg);
+            heartContainer.appendChild(centerTile);
+
+            setTimeout(() => {
+                centerTile.style.opacity = '1';
+                centerTile.style.left = `${centerX}px`;
+                centerTile.style.top = `${centerY + 8}px`;
+                centerTile.style.transform = `translate(-50%, -50%) scale(1)`;
+            }, totalTiles * 85 + 150);
+        }
+
+        // Botón para repetir todo
+        document.getElementById('replay-btn').addEventListener('click', () => {
+            heartScene.classList.remove('active');
+            closedCover.classList.remove('hidden');
+            openAlbum.classList.remove('visible');
+            letterBox.classList.remove('visible');
+            pageIndicator.style.opacity = '0';
+            currentPage = 0;
+            bgMusic.pause();
+            playIntroVideo();
+        });
+    </script>
+</body>
+</html>
